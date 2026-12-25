@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stop em Família</title>
+<meta name="description" content="Adedanha para jogar junto, cada um no seu celular.">
+<meta property="og:title" content="Stop em Família">
+<meta property="og:description" content="Entre na sala e jogue adedanha com a gente.">
+<meta name="theme-color" content="#1c3faa">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M30 3h40l27 27v40L70 97H30L3 70V30z' fill='%23d81f2a'/><text x='50' y='73' font-size='64' font-weight='900' text-anchor='middle' font-family='sans-serif' fill='white'>S</text></svg>">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root { --tinta: #1c3faa; --stop: #d81f2a; --linha: #cfdcf7; }
+  body {
+    color: #16244f; font: 500 1.05rem/1.4 system-ui, sans-serif; background: #fbfcff
+      repeating-linear-gradient(transparent 0 31px, var(--linha) 31px 32px);
+    min-height: 100vh; min-height: 100dvh;
+  }
+  [hidden] { display: none !important; }
+  main { width: min(100%, 34rem); margin: auto; padding: 1.5rem max(1.1rem, env(safe-area-inset-left)) 2.5rem; }
+  section { display: grid; gap: 1rem; }
+  h1, h2, h3 { font-weight: 900; line-height: 1.1; color: var(--tinta); text-wrap: balance; }
+  h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); letter-spacing: -.03em; }
+  h1 b { color: var(--stop); }
+  h2 { font-size: 1.7rem; }
+  h3 { font-size: 1.15rem; }
+  label { font-weight: 700; display: grid; gap: .3rem; }
+  input, select, button { font: inherit; min-height: 50px; border-radius: 10px; }
+  input, select { width: 100%; padding: .6rem .8rem; border: 2px solid var(--tinta); background: #fff; color: inherit; font-size: 1.1rem; }
+  button { cursor: pointer; padding: .6rem 1rem; font-weight: 700; border: 2px solid var(--tinta); background: #fff; color: var(--tinta); touch-action: manipulation; }
+  button.principal { background: var(--tinta); color: #fff; font-weight: 900; font-size: 1.2rem; min-height: 58px; }
+  button.discreto { border: 0; background: none; text-decoration: underline; }
+  button:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 3px solid var(--stop); outline-offset: 2px; }
+  .linha { display: flex; gap: .6rem; }
+  .linha > input { flex: 1; min-width: 0; }
+  #aviso { position: sticky; top: 0; z-index: 2; background: #ffe58a; color: #16244f; padding: .6rem 1rem; text-align: center; font-weight: 700; }
+  .erro { color: #b3121c; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chips button { min-height: 44px; padding: .3rem .9rem; border-radius: 99px; }
+  .chips button[aria-pressed=true] { background: var(--tinta); color: #fff; }
+  .chips button[aria-pressed=true]::before { content: '✓ '; }
+  #codigo { font-size: 2.6rem; font-weight: 900; letter-spacing: .12em; color: var(--stop); }
+  ul, ol { list-style: none; padding: 0; display: grid; gap: .5rem; }
+  #pessoas { display: flex; flex-wrap: wrap; }
+  #pessoas li { background: #fff; border: 2px solid var(--linha); border-radius: 10px; padding: .3rem .8rem; font-weight: 700; }
+  .ausente { opacity: .5; }
+  .letra { font-size: min(58vmin, 20rem); font-weight: 900; line-height: 1; color: var(--stop); text-align: center; }
+  #topo { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; background: #fff; border: 2px solid var(--tinta); border-radius: 10px; padding: .3rem 1rem; }
+  #letraTopo { font-size: 2.6rem; font-weight: 900; line-height: 1; color: var(--stop); }
+  #relogio { font-size: 1.6rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+  #campos { display: grid; gap: .8rem; }
+  #stop { background: var(--stop); border-color: var(--stop); color: #fff; font-size: 2rem; font-weight: 900; min-height: 84px; letter-spacing: .06em; }
+  .tema { background: #fff; border: 2px solid var(--linha); border-radius: 12px; padding: .8rem; display: grid; gap: .5rem; }
+  .tema li { display: flex; gap: .6rem; align-items: center; justify-content: space-between; min-height: 44px; }
+  .tema li > span { min-width: 0; overflow-wrap: anywhere; }
+  .tema small { display: block; font-size: .9rem; }
+  .tema button { min-height: 44px; padding: .2rem .7rem; flex: none; font-size: .95rem; }
+  .tema button[aria-pressed=true] { background: var(--stop); border-color: var(--stop); color: #fff; }
+  .fora { text-decoration: line-through; opacity: .65; }
+  #placar li { display: flex; justify-content: space-between; gap: 1rem; background: #fff; border: 2px solid var(--linha); border-radius: 10px; padding: .6rem 1rem; font-weight: 700; font-size: 1.15rem; overflow-wrap: anywhere; }
+  #placar li:first-child { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+</style>
+</head>
+<body>
+<p id="aviso" role="status" hidden></p>
+<main>
+<section id="inicio">
+  <h1><b>Stop</b> em Família</h1>
+  <p id="convite">Todo mundo na mesma sala, cada um no seu celular.</p>
+  <label>Seu nome <input id="nome" maxlength="16" autocomplete="off"></label>
+  <button class="principal" id="criar">Criar sala</button>
+  <label>Já tem uma sala? Digite o código
+    <span class="linha"><input id="entrada" maxlength="6" autocomplete="off" autocapitalize="characters"><button id="entrar">Entrar</button></span>
+  </label>
+  <p class="erro" id="erro" role="alert"></p>
+  <button class="discreto" id="abrirLetra">Só sortear letras</button>
+</section>
+
+<section id="sorteador" hidden>
+  <h2>Sorteador de letras</h2>
+  <div class="letra" id="letraSolta" aria-live="polite">?</div>
+  <button class="principal" id="sortear">Sortear letra</button>
+  <p id="jaForam"></p>
+  <button class="discreto" id="fecharLetra">Voltar</button>
+</section>
+
+<section id="espera" hidden>
+  <h2 id="tituloEspera" role="status"></h2>
+  <button class="discreto" data-sair>Voltar</button>
+</section>
+
+<section id="lobby" hidden>
+  <div><p>Código da sala</p><p id="codigo"></p></div>
+  <button id="convidar">Mandar o link para a família</button>
+  <h3>Quem está na sala</h3>
+  <ul id="pessoas"></ul>
+  <h3>Temas da partida</h3>
+  <div class="chips" id="temas"></div>
+  <form class="linha" id="formTema"><input id="novoTema" maxlength="30" autocomplete="off" aria-label="Criar um tema" placeholder="Crie um tema"><button>Criar</button></form>
+  <label>Tempo de cada rodada
+    <select id="tempo"><option value="60">1 minuto</option><option value="120">2 minutos</option><option value="180">3 minutos</option><option value="0">Sem limite</option></select>
+  </label>
+  <button class="principal" id="comecar">Começar</button>
+  <button class="discreto" data-sair>Sair da sala</button>
+</section>
+
+<section id="roleta" hidden>
+  <h2>A letra é…</h2>
+  <div class="letra" id="letraRoleta"></div>
+</section>
+
+<section id="jogo" hidden>
+  <div id="topo"><span id="letraTopo"></span><span id="relogio"></span></div>
+  <div id="campos"></div>
+  <button id="stop">STOP!</button>
+  <p>O STOP libera quando você preencher todos os temas.</p>
+</section>
+
+<section id="avaliar" hidden>
+  <h2 id="quemParou"></h2>
+  <p>Marque “Não vale” nas respostas erradas. Se mais da metade dos outros concordar, ela não pontua.</p>
+  <div id="respostas" style="display:grid;gap:.8rem"></div>
+  <button class="principal" id="pronto">Terminei de avaliar</button>
+  <p id="faltam" role="status"></p>
+  <button class="discreto" id="semEsperar">Ver os pontos sem esperar</button>
+</section>
+
+<section id="pontos" hidden>
+  <h2 id="tituloPontos"></h2>
+  <ol id="placar"></ol>
+  <button class="principal" id="proxima">Próxima rodada</button>
+  <button id="mudarTemas">Mudar os temas</button>
+  <button class="discreto" id="zerar">Zerar os pontos</button>
+</section>
+</main>
+<script src="mqtt.min.js"></script>
+<script src="regras.js?v=1"></script>
+<script src="jogo.js?v=1"></script>
+</body>
+</html>
