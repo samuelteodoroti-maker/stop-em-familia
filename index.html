@@ -26,8 +26,8 @@
   h2 { font-size: 1.7rem; }
   h3 { font-size: 1.15rem; }
   label { font-weight: 700; display: grid; gap: .3rem; }
-  input, select, button { font: inherit; min-height: 50px; border-radius: 10px; }
-  input, select { width: 100%; padding: .6rem .8rem; border: 2px solid var(--tinta); background: #fff; color: inherit; font-size: 1.1rem; }
+  input, button { font: inherit; min-height: 50px; border-radius: 10px; }
+  input { width: 100%; padding: .6rem .8rem; border: 2px solid var(--tinta); background: #fff; color: inherit; font-size: 1.1rem; }
   button { cursor: pointer; padding: .6rem 1rem; font-weight: 700; border: 2px solid var(--tinta); background: #fff; color: var(--tinta); touch-action: manipulation; }
   button.principal { background: var(--tinta); color: #fff; font-weight: 900; font-size: 1.2rem; min-height: 58px; }
   button.discreto { border: 0; background: none; text-decoration: underline; }
@@ -51,7 +51,6 @@
   #letraTopo { font-size: 2.6rem; font-weight: 900; line-height: 1; color: var(--stop); }
   #relogio { font-size: 1.6rem; font-weight: 900; font-variant-numeric: tabular-nums; }
   #campos { display: grid; gap: .8rem; }
-  #stop { background: var(--stop); border-color: var(--stop); color: #fff; font-size: 2rem; font-weight: 900; min-height: 84px; letter-spacing: .06em; }
   .tema { background: #fff; border: 2px solid var(--linha); border-radius: 12px; padding: .8rem; display: grid; gap: .5rem; }
   .tema li { display: flex; gap: .6rem; align-items: center; justify-content: space-between; min-height: 44px; }
   .tema li > span { min-width: 0; overflow-wrap: anywhere; }
@@ -99,8 +98,8 @@
   <h3>Temas da partida</h3>
   <div class="chips" id="temas"></div>
   <form class="linha" id="formTema"><input id="novoTema" maxlength="30" autocomplete="off" aria-label="Criar um tema" placeholder="Crie um tema"><button>Criar</button></form>
-  <label>Tempo de cada rodada
-    <select id="tempo"><option value="60">1 minuto</option><option value="120">2 minutos</option><option value="180">3 minutos</option><option value="0">Sem limite</option></select>
+  <label>Minutos por rodada (de 1 a 60)
+    <input id="tempo" type="number" inputmode="numeric" min="1" max="60">
   </label>
   <button class="principal" id="comecar">Começar</button>
   <button class="discreto" data-sair>Sair da sala</button>
@@ -114,12 +113,11 @@
 <section id="jogo" hidden>
   <div id="topo"><span id="letraTopo"></span><span id="relogio"></span></div>
   <div id="campos"></div>
-  <button id="stop">STOP!</button>
-  <p>O STOP libera quando você preencher todos os temas.</p>
+  <p>A rodada termina quando o tempo acabar.</p>
 </section>
 
 <section id="avaliar" hidden>
-  <h2 id="quemParou"></h2>
+  <h2>Acabou o tempo!</h2>
   <p>Marque “Não vale” nas respostas erradas. Se mais da metade dos outros concordar, ela não pontua.</p>
   <div id="respostas" style="display:grid;gap:.8rem"></div>
   <button class="principal" id="pronto">Terminei de avaliar</button>
@@ -137,6 +135,6 @@
 </main>
 <script src="mqtt.min.js"></script>
 <script src="regras.js?v=1"></script>
-<script src="jogo.js?v=1"></script>
+<script src="jogo.js?v=2"></script>
 </body>
 </html>

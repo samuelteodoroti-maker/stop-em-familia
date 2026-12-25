@@ -163,14 +163,13 @@ function comecarRodada() {
   $('campos').replaceChildren(...sala.temas.map((tema, i) => {
     const rotulo = el('label', tema);
     const campo = el('input', '', { value: eu.respostas[i], maxLength: 40, autocomplete: 'off', enterKeyHint: 'next' });
-    campo.oninput = () => { eu.respostas[i] = campo.value; liberarStop(); };
+    campo.oninput = () => { eu.respostas[i] = campo.value; };
     campo.onkeydown = e => {
-      if (e.key === 'Enter') (rotulo.nextElementSibling?.querySelector('input') || $('stop')).focus();
+      if (e.key === 'Enter') (rotulo.nextElementSibling?.querySelector('input') || campo).focus();
     };
     rotulo.append(campo);
     return rotulo;
   }));
-  liberarStop();
   mostrar('roleta');
   girar($('letraRoleta'), sala.letra, () => {
     roleta = setTimeout(() => {
@@ -182,19 +181,15 @@ function comecarRodada() {
 }
 
 function contarTempo() {
-  $('relogio').textContent = '';
-  if (!sala.tempo) return;
-  const fim = Date.now() + sala.tempo * 1000;
+  const fim = Date.now() + (sala.tempo || 300) * 1000; // 0 era o antigo "sem limite"
   const passo = () => {
     const falta = Math.ceil((fim - Date.now()) / 1000);
-    if (falta <= 0) return mudar({ fase: 'avaliar', quem: '' });
+    if (falta <= 0) return mudar({ fase: 'avaliar' });
     $('relogio').textContent = `${Math.floor(falta / 60)}:${String(falta % 60).padStart(2, '0')}`;
   };
   relogio = setInterval(passo, 250);
   passo();
 }
-
-function liberarStop() { $('stop').disabled = !eu.respostas.every(r => r.trim()); }
 
 // ---------- Telas ----------
 function desenhar() {
@@ -217,14 +212,13 @@ function desenharLobby() {
     b.onclick = () => mudar({ temas: dentro ? sala.temas.filter(x => x !== t) : [...sala.temas, t] });
     return b;
   }));
-  $('tempo').value = sala.tempo;
+  if (document.activeElement !== $('tempo')) $('tempo').value = (sala.tempo || 300) / 60; // não apaga o que está sendo digitado
   $('comecar').disabled = !sala.temas.length;
   mostrar('lobby');
 }
 
 function desenharAvaliar() {
   const js = daRodada();
-  $('quemParou').textContent = sala.quem ? `${sala.quem} gritou STOP!` : 'Acabou o tempo!';
   if (eu.rodada !== idRodada(sala)) {
     $('tituloEspera').textContent = 'A família está avaliando esta rodada. Você entra na próxima.';
     return mostrar('espera');
@@ -296,7 +290,7 @@ function comNome(acao) {
 }
 
 $('criar').onclick = () => comNome(() => conectar(aleatorio(6), {
-  v: 1, por: '', fase: 'lobby', rodada: 0, letra: '', usadas: [], temas: TEMAS.slice(0, 8), tempo: 120, pontos: {}, ganhos: {}, quem: '',
+  v: 1, por: '', fase: 'lobby', rodada: 0, letra: '', usadas: [], temas: TEMAS.slice(0, 8), tempo: 300, pontos: {}, ganhos: {},
 }));
 $('entrar').onclick = () => comNome(() => {
   const cod = $('entrada').value.trim().toUpperCase();
@@ -321,9 +315,12 @@ $('formTema').onsubmit = e => {
   if (!sala.temas.includes(t)) mudar({ temas: [...sala.temas, t] });
   $('novoTema').value = '';
 };
-$('tempo').onchange = () => mudar({ tempo: Number($('tempo').value) });
+$('tempo').oninput = () => {
+  const minutos = Number($('tempo').value);
+  if (Number.isInteger(minutos) && minutos >= 1 && minutos <= 60) mudar({ tempo: minutos * 60 });
+};
+$('tempo').onblur = desenhar; // valor inválido volta para o último que valeu
 $('comecar').onclick = $('proxima').onclick = novaRodada;
-$('stop').onclick = () => mudar({ fase: 'avaliar', quem: eu.nome });
 $('pronto').onclick = () => { eu.pronto = true; enviar(); desenhar(); };
 $('semEsperar').onclick = fecharPontos;
 $('mudarTemas').onclick = () => mudar({ fase: 'lobby' });
