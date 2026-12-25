@@ -4,9 +4,15 @@
 const PONTES = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const MAX_TEMAS = 12;
+const BICHOS = [...'🦊🐼🐸🦁🐵🐯🐨🐷🐙🦄🐔🐧🐶🐱🐰🐻🐮🦉🐢🐝🦖🐳🦋🐞'];
 
 const $ = id => document.getElementById(id);
 const el = (tag, texto = '', props = {}) => Object.assign(document.createElement(tag), { textContent: texto }, props);
+const bicho = id => { // sempre o mesmo para a mesma pessoa, em todos os celulares
+  const b = el('span', BICHOS[[...id].reduce((s, c) => s * 31 + c.charCodeAt() >>> 0, 7) % BICHOS.length], { className: 'bicho' });
+  b.setAttribute('aria-hidden', true);
+  return b;
+};
 const aleatorio = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ALFABETO[b % 32]).join('');
 
 let codigo, eu, sala, chave, topico, pontes = [], batida, relogio, roleta;
@@ -145,10 +151,12 @@ function fecharPontos() {
 function girar(alvo, letra, fim) {
   let voltas = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 25;
   clearInterval(roleta);
+  alvo.classList.remove('saiu');
   roleta = setInterval(() => {
     if (voltas-- > 0) return alvo.textContent = LETRAS[Math.floor(Math.random() * LETRAS.length)];
     clearInterval(roleta);
     alvo.textContent = letra;
+    alvo.classList.add('saiu');
     fim();
   }, 80);
 }
@@ -181,9 +189,12 @@ function comecarRodada() {
 }
 
 function contarTempo() {
-  const fim = Date.now() + (sala.tempo || 300) * 1000; // 0 era o antigo "sem limite"
+  const total = sala.tempo || 300; // 0 era o antigo "sem limite"
+  const fim = Date.now() + total * 1000;
   const passo = () => {
     const falta = Math.ceil((fim - Date.now()) / 1000);
+    $('barra').style.transform = `scaleX(${Math.max(0, falta / total)})`;
+    $('topo').classList.toggle('acabando', falta <= 10);
     if (falta <= 0) return mudar({ fase: 'avaliar' });
     $('relogio').textContent = `${Math.floor(falta / 60)}:${String(falta % 60).padStart(2, '0')}`;
   };
@@ -201,8 +212,11 @@ function desenhar() {
 
 function desenharLobby() {
   $('codigo').textContent = codigo;
-  $('pessoas').replaceChildren(...todos().map(j =>
-    el('li', j.nome + (j.id === eu.id ? ' (você)' : ''), { className: presente(j) ? '' : 'ausente' })));
+  $('pessoas').replaceChildren(...todos().map(j => {
+    const li = el('li', '', { className: presente(j) ? '' : 'ausente' });
+    li.append(bicho(j.id), j.nome + (j.id === eu.id ? ' (você)' : ''));
+    return li;
+  }));
   $('temas').replaceChildren(...[...new Set([...TEMAS, ...sala.temas])].map(t => {
     const b = el('button', t);
     const dentro = sala.temas.includes(t);
@@ -224,17 +238,17 @@ function desenharAvaliar() {
     return mostrar('espera');
   }
   $('respostas').replaceChildren(...sala.temas.map((tema, t) => {
-    const caixa = el('div', '', { className: 'tema' });
+    const caixa = el('div', '', { className: 'cartao' });
     const lista = el('ul');
     for (const j of js) {
       const alvo = `${j.id}:${t}`;
       const votos = js.filter(o => o.votos.includes(alvo)).length;
       const certa = comecaCom(j.respostas[t], sala.letra);
       const li = el('li');
-      const texto = el('span');
+      const texto = el('span', '', { className: 'texto' });
       texto.append(el('small', j.nome), el('strong', j.respostas[t]?.trim() || '—',
         { className: certa && !anulada(votos, js.length) ? '' : 'fora' }));
-      li.append(texto);
+      li.append(bicho(j.id), texto);
       if (certa && j.id !== eu.id) {
         const meu = eu.votos.includes(alvo);
         const b = el('button', 'Não vale' + (votos ? ` (${votos})` : ''));
@@ -261,12 +275,14 @@ function desenharAvaliar() {
 }
 
 function desenharPontos() {
-  const lista = todos().map(j => ({ nome: j.nome, total: sala.pontos[j.id] || 0, ganho: sala.ganhos[j.id] || 0 }))
+  const lista = todos().map(j => ({ id: j.id, nome: j.nome, total: sala.pontos[j.id] || 0, ganho: sala.ganhos[j.id] || 0 }))
     .sort((a, b) => b.total - a.total);
   $('tituloPontos').textContent = `Placar da rodada ${sala.rodada}`;
-  $('placar').replaceChildren(...lista.map(j => {
+  $('placar').replaceChildren(...lista.map((j, i) => {
     const li = el('li');
-    li.append(el('span', j.nome), el('span', `${j.total} (+${j.ganho})`));
+    const total = el('span', j.total, { className: 'total' });
+    total.append(el('small', `+${j.ganho} na rodada`));
+    li.append(el('span', ['🥇', '🥈', '🥉'][i] || i + 1, { className: 'lugar' }), bicho(j.id), el('span', j.nome), total);
     return li;
   }));
   mostrar('pontos');
@@ -319,6 +335,9 @@ $('tempo').oninput = () => {
   const minutos = Number($('tempo').value);
   if (Number.isInteger(minutos) && minutos >= 1 && minutos <= 60) mudar({ tempo: minutos * 60 });
 };
+const somarMinuto = n => mudar({ tempo: Math.min(60, Math.max(1, (sala.tempo || 300) / 60 + n)) * 60 });
+$('menos').onclick = () => somarMinuto(-1);
+$('mais').onclick = () => somarMinuto(1);
 $('tempo').onblur = desenhar; // valor inválido volta para o último que valeu
 $('comecar').onclick = $('proxima').onclick = novaRodada;
 $('pronto').onclick = () => { eu.pronto = true; enviar(); desenhar(); };

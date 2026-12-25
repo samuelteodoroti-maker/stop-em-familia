@@ -7,72 +7,112 @@
 <meta name="description" content="Adedanha para jogar junto, cada um no seu celular.">
 <meta property="og:title" content="Stop em Família">
 <meta property="og:description" content="Entre na sala e jogue adedanha com a gente.">
-<meta name="theme-color" content="#1c3faa">
+<meta name="theme-color" content="#1450d2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M30 3h40l27 27v40L70 97H30L3 70V30z' fill='%23d81f2a'/><text x='50' y='73' font-size='64' font-weight='900' text-anchor='middle' font-family='sans-serif' fill='white'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; }
-  :root { --tinta: #1c3faa; --stop: #d81f2a; --linha: #cfdcf7; }
+  :root {
+    --fundo: #1450d2; --escuro: #0b2a78; --tinta: #14255c; --amarelo: #ffd21f; --vermelho: #e3223a; --verde: #0e8a43;
+    --jogo: 'Lilita One', 'Arial Black', system-ui, sans-serif;
+  }
   body {
-    color: #16244f; font: 500 1.05rem/1.4 system-ui, sans-serif; background: #fbfcff
-      repeating-linear-gradient(transparent 0 31px, var(--linha) 31px 32px);
+    color: #fff; font: 700 1.05rem/1.4 Nunito, system-ui, sans-serif; background: var(--fundo) fixed
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' font-family='Arial Black,sans-serif' font-weight='900' fill='white' fill-opacity='.07'><text x='15' y='70' font-size='64' transform='rotate(-14 40 50)'>A</text><text x='130' y='60' font-size='46' transform='rotate(12 150 45)'>S</text><text x='70' y='150' font-size='54' transform='rotate(9 90 130)'>M</text><text x='160' y='195' font-size='66' transform='rotate(-10 180 170)'>B</text><text x='10' y='205' font-size='42' transform='rotate(16 25 190)'>R</text></svg>");
     min-height: 100vh; min-height: 100dvh;
   }
   [hidden] { display: none !important; }
-  main { width: min(100%, 34rem); margin: auto; padding: 1.5rem max(1.1rem, env(safe-area-inset-left)) 2.5rem; }
-  section { display: grid; gap: 1rem; }
-  h1, h2, h3 { font-weight: 900; line-height: 1.1; color: var(--tinta); text-wrap: balance; }
-  h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); letter-spacing: -.03em; }
-  h1 b { color: var(--stop); }
-  h2 { font-size: 1.7rem; }
-  h3 { font-size: 1.15rem; }
-  label { font-weight: 700; display: grid; gap: .3rem; }
-  input, button { font: inherit; min-height: 50px; border-radius: 10px; }
-  input { width: 100%; padding: .6rem .8rem; border: 2px solid var(--tinta); background: #fff; color: inherit; font-size: 1.1rem; }
-  button { cursor: pointer; padding: .6rem 1rem; font-weight: 700; border: 2px solid var(--tinta); background: #fff; color: var(--tinta); touch-action: manipulation; }
-  button.principal { background: var(--tinta); color: #fff; font-weight: 900; font-size: 1.2rem; min-height: 58px; }
-  button.discreto { border: 0; background: none; text-decoration: underline; }
-  button:disabled { opacity: .45; cursor: default; }
-  :focus-visible { outline: 3px solid var(--stop); outline-offset: 2px; }
+  main { width: min(100%, 32rem); margin: auto; padding: 1.4rem max(1rem, env(safe-area-inset-left)) 2.5rem; }
+  section { display: grid; gap: 1.1rem; animation: entra .35s cubic-bezier(.2, 1.4, .4, 1); }
+  @keyframes entra { from { transform: scale(.94) translateY(12px); opacity: 0; } }
+  h1, h2, h3, button { font-family: var(--jogo); font-weight: 400; letter-spacing: .01em; }
+  h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+  h1 { text-align: center; font-size: 2.1rem; padding-top: .6rem; }
+  h1 .pecas { display: flex; justify-content: center; gap: .4rem; margin-bottom: .7rem; }
+  h1 .pecas span { display: grid; place-items: center; width: min(19vw, 5.4rem); aspect-ratio: 1; font-size: min(14vw, 4rem); border-radius: 18px; box-shadow: 0 7px 0 var(--escuro); }
+  h1 .pecas span:nth-child(1) { background: var(--vermelho); transform: rotate(-7deg); }
+  h1 .pecas span:nth-child(2) { background: var(--amarelo); color: var(--tinta); transform: rotate(4deg) translateY(5px); }
+  h1 .pecas span:nth-child(3) { background: var(--verde); transform: rotate(-3deg); }
+  h1 .pecas span:nth-child(4) { background: #fff; color: var(--fundo); transform: rotate(7deg) translateY(4px); }
+  h2 { font-size: 2rem; text-align: center; }
+  h3 { font-size: 1.3rem; }
+  .centro { text-align: center; }
+  .cartao { background: #fff; color: var(--tinta); border-radius: 22px; padding: 1.1rem; display: grid; gap: .9rem; box-shadow: 0 7px 0 var(--escuro); }
+  label { display: grid; gap: .35rem; }
+  input, button { font-size: 1.15rem; min-height: 52px; border-radius: 14px; }
+  input { font-family: inherit; font-weight: 900; width: 100%; padding: .6rem .9rem; border: 3px solid #b9c8f0; background: #f3f6ff; color: var(--tinta); }
+  input:focus { border-color: var(--fundo); background: #fff; }
+  button { --base: #b9c8f0; cursor: pointer; padding: .5rem 1rem; border: 0; background: #e4ebff; color: var(--tinta); box-shadow: 0 5px 0 var(--base); touch-action: manipulation; transition: transform .08s, box-shadow .08s; }
+  button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--base); }
+  button.principal { --base: #c08a00; background: var(--amarelo); font-size: 1.6rem; min-height: 68px; border-radius: 20px; }
+  button.verde { --base: #075427; background: var(--verde); color: #fff; }
+  button.discreto { background: none; box-shadow: none; color: #fff; text-decoration: underline; font-size: 1.05rem; }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 4px solid var(--amarelo); outline-offset: 2px; }
+  .cartao :focus-visible { outline-color: var(--fundo); }
   .linha { display: flex; gap: .6rem; }
   .linha > input { flex: 1; min-width: 0; }
-  #aviso { position: sticky; top: 0; z-index: 2; background: #ffe58a; color: #16244f; padding: .6rem 1rem; text-align: center; font-weight: 700; }
-  .erro { color: #b3121c; font-weight: 700; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .chips button { min-height: 44px; padding: .3rem .9rem; border-radius: 99px; }
-  .chips button[aria-pressed=true] { background: var(--tinta); color: #fff; }
+  .linha > button { flex: none; min-width: 56px; }
+  #tempo { text-align: center; font-size: 1.4rem; }
+  #aviso { position: sticky; top: 0; z-index: 2; background: var(--amarelo); color: var(--tinta); padding: .6rem 1rem; text-align: center; font-weight: 900; }
+  .erro { background: #fff; color: #b3121c; border-radius: 12px; padding: .6rem 1rem; text-align: center; }
+  .erro:empty { display: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: .7rem .5rem; }
+  .chips button { font-size: 1rem; min-height: 44px; padding: .3rem .9rem; }
+  .chips button[aria-pressed=true] { --base: #075427; background: var(--verde); color: #fff; }
   .chips button[aria-pressed=true]::before { content: '✓ '; }
-  #codigo { font-size: 2.6rem; font-weight: 900; letter-spacing: .12em; color: var(--stop); }
-  ul, ol { list-style: none; padding: 0; display: grid; gap: .5rem; }
-  #pessoas { display: flex; flex-wrap: wrap; }
-  #pessoas li { background: #fff; border: 2px solid var(--linha); border-radius: 10px; padding: .3rem .8rem; font-weight: 700; }
-  .ausente { opacity: .5; }
-  .letra { font-size: min(58vmin, 20rem); font-weight: 900; line-height: 1; color: var(--stop); text-align: center; }
-  #topo { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; background: #fff; border: 2px solid var(--tinta); border-radius: 10px; padding: .3rem 1rem; }
-  #letraTopo { font-size: 2.6rem; font-weight: 900; line-height: 1; color: var(--stop); }
-  #relogio { font-size: 1.6rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-  #campos { display: grid; gap: .8rem; }
-  .tema { background: #fff; border: 2px solid var(--linha); border-radius: 12px; padding: .8rem; display: grid; gap: .5rem; }
-  .tema li { display: flex; gap: .6rem; align-items: center; justify-content: space-between; min-height: 44px; }
-  .tema li > span { min-width: 0; overflow-wrap: anywhere; }
-  .tema small { display: block; font-size: .9rem; }
-  .tema button { min-height: 44px; padding: .2rem .7rem; flex: none; font-size: .95rem; }
-  .tema button[aria-pressed=true] { background: var(--stop); border-color: var(--stop); color: #fff; }
+  #codigo { font: 3.2rem/1 var(--jogo); letter-spacing: .1em; color: var(--vermelho); }
+  ul, ol { list-style: none; padding: 0; display: grid; gap: .6rem; }
+  #pessoas { grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); text-align: center; }
+  #pessoas li { overflow-wrap: anywhere; line-height: 1.2; }
+  .bicho { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin: 0 auto .3rem; font-size: 2rem; border-radius: 50%; background: #e4ebff; border: 3px solid #b9c8f0; }
+  .ausente { opacity: .45; }
+  .letra { display: grid; place-items: center; width: min(68vw, 18rem); aspect-ratio: 1; margin: .5rem auto 1rem; font: min(48vw, 13rem)/1 var(--jogo); background: var(--amarelo); color: var(--tinta); border-radius: 36px; box-shadow: 0 12px 0 #c08a00; transform: rotate(-3deg); }
+  .letra.saiu { animation: pula .5s cubic-bezier(.2, 1.8, .4, 1); }
+  @keyframes pula { from { transform: rotate(8deg) scale(.6); } }
+  #topo { position: sticky; top: .5rem; z-index: 1; background: var(--escuro); border-radius: 20px; padding: .5rem 1rem .8rem; display: grid; gap: .5rem; }
+  #topo > div:first-child { display: flex; justify-content: space-between; align-items: center; }
+  #letraTopo { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; font: 2.5rem/1 var(--jogo); background: var(--amarelo); color: var(--tinta); border-radius: 14px; }
+  #relogio { font: 2.3rem/1 var(--jogo); font-variant-numeric: tabular-nums; }
+  #trilho { height: 12px; border-radius: 9px; background: #ffffff33; overflow: hidden; }
+  #barra { height: 100%; border-radius: 9px; background: #35d67b; transform-origin: left; transition: transform .25s linear; }
+  .acabando #barra { background: #ff6b7c; }
+  .acabando #relogio { color: #ffb3bc; animation: pulsa 1s infinite; }
+  @keyframes pulsa { 50% { transform: scale(1.15); } }
+  #respostas { display: grid; gap: 1.1rem; }
+  .cartao li { min-width: 0; }
+  #respostas li { display: flex; gap: .6rem; align-items: center; min-height: 48px; }
+  #respostas .bicho { width: 2.6rem; height: 2.6rem; font-size: 1.5rem; margin: 0; flex: none; }
+  #respostas .texto { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+  #respostas strong { font-weight: 900; font-size: 1.15rem; }
+  small { display: block; font-size: .9rem; }
+  #respostas button { min-height: 44px; padding: .2rem .7rem; flex: none; font-size: .95rem; }
+  #respostas button[aria-pressed=true] { --base: #8a0f20; background: var(--vermelho); color: #fff; }
   .fora { text-decoration: line-through; opacity: .65; }
-  #placar li { display: flex; justify-content: space-between; gap: 1rem; background: #fff; border: 2px solid var(--linha); border-radius: 10px; padding: .6rem 1rem; font-weight: 700; font-size: 1.15rem; overflow-wrap: anywhere; }
-  #placar li:first-child { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  #placar li { display: flex; align-items: center; gap: .7rem; background: #fff; color: var(--tinta); border-radius: 18px; padding: .6rem 1rem; box-shadow: 0 5px 0 var(--escuro); font: 1.3rem/1.2 var(--jogo); }
+  #placar li > :nth-child(3) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  #placar .bicho { width: 2.8rem; height: 2.8rem; font-size: 1.6rem; margin: 0; }
+  #placar .lugar { width: 2.2rem; text-align: center; }
+  #placar .total { text-align: right; font-size: 1.6rem; }
+  #placar small { font: 900 .95rem Nunito, sans-serif; color: var(--verde); }
+  #placar li:first-child { background: var(--amarelo); box-shadow: 0 5px 0 #c08a00; padding-block: 1rem; }
+  #placar li:first-child small { color: var(--tinta); }
+  @media (prefers-reduced-motion: reduce) { *, .letra.saiu { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <p id="aviso" role="status" hidden></p>
 <main>
 <section id="inicio">
-  <h1><b>Stop</b> em Família</h1>
-  <p id="convite">Todo mundo na mesma sala, cada um no seu celular.</p>
-  <label>Seu nome <input id="nome" maxlength="16" autocomplete="off"></label>
+  <h1 aria-label="Stop em Família"><span class="pecas"><span>S</span><span>T</span><span>O</span><span>P</span></span>em Família</h1>
+  <p class="centro" id="convite"></p>
+  <div class="cartao"><label>Seu nome <input id="nome" maxlength="16" autocomplete="off"></label></div>
   <button class="principal" id="criar">Criar sala</button>
-  <label>Já tem uma sala? Digite o código
-    <span class="linha"><input id="entrada" maxlength="6" autocomplete="off" autocapitalize="characters"><button id="entrar">Entrar</button></span>
-  </label>
+  <div class="cartao">
+    <label for="entrada">Já tem uma sala? Digite o código</label>
+    <div class="linha"><input id="entrada" maxlength="6" autocomplete="off" autocapitalize="characters"><button class="verde" id="entrar">Entrar</button></div>
+  </div>
   <p class="erro" id="erro" role="alert"></p>
   <button class="discreto" id="abrirLetra">Só sortear letras</button>
 </section>
@@ -81,7 +121,7 @@
   <h2>Sorteador de letras</h2>
   <div class="letra" id="letraSolta" aria-live="polite">?</div>
   <button class="principal" id="sortear">Sortear letra</button>
-  <p id="jaForam"></p>
+  <p class="centro" id="jaForam"></p>
   <button class="discreto" id="fecharLetra">Voltar</button>
 </section>
 
@@ -91,16 +131,20 @@
 </section>
 
 <section id="lobby" hidden>
-  <div><p>Código da sala</p><p id="codigo"></p></div>
-  <button id="convidar">Mandar o link para a família</button>
-  <h3>Quem está na sala</h3>
-  <ul id="pessoas"></ul>
-  <h3>Temas da partida</h3>
-  <div class="chips" id="temas"></div>
-  <form class="linha" id="formTema"><input id="novoTema" maxlength="30" autocomplete="off" aria-label="Criar um tema" placeholder="Crie um tema"><button>Criar</button></form>
-  <label>Minutos por rodada (de 1 a 60)
-    <input id="tempo" type="number" inputmode="numeric" min="1" max="60">
-  </label>
+  <div class="cartao centro">
+    <p>Código da sala</p><p id="codigo"></p>
+    <button class="verde" id="convidar">Mandar o link para a família</button>
+  </div>
+  <div class="cartao"><h3>Quem está na sala</h3><ul id="pessoas"></ul></div>
+  <div class="cartao">
+    <h3>Temas da partida</h3>
+    <div class="chips" id="temas"></div>
+    <form class="linha" id="formTema"><input id="novoTema" maxlength="30" autocomplete="off" aria-label="Criar um tema" placeholder="Crie um tema"><button class="verde">Criar</button></form>
+  </div>
+  <div class="cartao">
+    <h3><label for="tempo">Minutos por rodada</label></h3>
+    <div class="linha"><button id="menos" aria-label="Menos um minuto">−</button><input id="tempo" type="number" inputmode="numeric" min="1" max="60"><button id="mais" aria-label="Mais um minuto">+</button></div>
+  </div>
   <button class="principal" id="comecar">Começar</button>
   <button class="discreto" data-sair>Sair da sala</button>
 </section>
@@ -111,17 +155,17 @@
 </section>
 
 <section id="jogo" hidden>
-  <div id="topo"><span id="letraTopo"></span><span id="relogio"></span></div>
-  <div id="campos"></div>
-  <p>A rodada termina quando o tempo acabar.</p>
+  <div id="topo"><div><span id="letraTopo"></span><span id="relogio"></span></div><div id="trilho"><div id="barra"></div></div></div>
+  <div class="cartao" id="campos"></div>
+  <p class="centro">A rodada termina quando o tempo acabar.</p>
 </section>
 
 <section id="avaliar" hidden>
   <h2>Acabou o tempo!</h2>
-  <p>Marque “Não vale” nas respostas erradas. Se mais da metade dos outros concordar, ela não pontua.</p>
-  <div id="respostas" style="display:grid;gap:.8rem"></div>
+  <p class="centro">Marque “Não vale” nas respostas erradas. Se mais da metade dos outros concordar, ela não pontua.</p>
+  <div id="respostas"></div>
   <button class="principal" id="pronto">Terminei de avaliar</button>
-  <p id="faltam" role="status"></p>
+  <p class="centro" id="faltam" role="status"></p>
   <button class="discreto" id="semEsperar">Ver os pontos sem esperar</button>
 </section>
 
@@ -129,12 +173,12 @@
   <h2 id="tituloPontos"></h2>
   <ol id="placar"></ol>
   <button class="principal" id="proxima">Próxima rodada</button>
-  <button id="mudarTemas">Mudar os temas</button>
+  <button id="mudarTemas">Mudar os temas ou o tempo</button>
   <button class="discreto" id="zerar">Zerar os pontos</button>
 </section>
 </main>
 <script src="mqtt.min.js"></script>
 <script src="regras.js?v=1"></script>
-<script src="jogo.js?v=2"></script>
+<script src="jogo.js?v=3"></script>
 </body>
 </html>
